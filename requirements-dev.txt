@@ -1,0 +1,6 @@
+-r requirements.txt
+# Test dependencies incl. every transitive dependency, exact pins
+pytest==8.3.5
+iniconfig==2.1.0
+packaging==25.0
+pluggy==1.5.0

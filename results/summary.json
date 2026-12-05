@@ -1,0 +1,158 @@
+{
+  "config": {
+    "seed": 7,
+    "clients": 50,
+    "days": 504,
+    "instruments": 37,
+    "mode": "adaptive",
+    "feed_fault_rate": 0.01,
+    "rogue_rate": 0.2
+  },
+  "compliance": {
+    "breaches_independent_audit": 0,
+    "audit_chain_intact": true,
+    "ledger_replay_parity": true,
+    "fills_audited": 8919,
+    "audit_entries": 19912,
+    "audit_head": "3f9ca167c9149567370f36ff488fe5902f413daac547162824a73d644e17cbd1",
+    "pm_orders": {
+      "proposed": 9003,
+      "filled": 8911,
+      "blocked": 92
+    },
+    "pm_block_rate": 0.010218815950238809,
+    "blocks_by_rule": {
+      "R05_SUITABILITY_RISK_RATING": 98,
+      "R01_ORDER_INTEGRITY": 69,
+      "R11_ADV_PARTICIPATION": 61,
+      "R08_POSITION_LIMIT": 58,
+      "R07_CASH_RESERVE": 55,
+      "R04_MANDATE_EXCLUSION": 37,
+      "R07_NEGATIVE_CASH": 30,
+      "R10_GROWTH_ASSET_LIMIT": 27,
+      "R05_SUITABILITY_COMPLEX_PRODUCT": 26,
+      "R09_SECTOR_LIMIT": 25,
+      "R06_NO_SHORT_SALE": 18,
+      "R12_LIMIT_OFF_MARKET": 13,
+      "R03_RESTRICTED_LIST": 6,
+      "R01_DUPLICATE_ORDER_ID": 6,
+      "R05_SUITABILITY_LIQUIDITY_HORIZON": 6,
+      "R12_MARKET_DATA_INVALID": 5,
+      "R02_KYC_EXPIRED": 4
+    },
+    "blocks_by_origin": {
+      "pm": 92,
+      "rogue": 243
+    },
+    "unauthorised_ledger_writes_refused": 11,
+    "passive_exceedance_client_days": 300,
+    "max_passive_exceedance_streak_days": 35,
+    "ineligible_holding_client_days": 177,
+    "withdrawals_paid": 195,
+    "max_withdrawal_wait_days": 7
+  },
+  "performance": {
+    "median_sharpe": 0.11362126597345491,
+    "mean_cagr": 0.024734394924003807,
+    "median_vol": 0.03911841077492906,
+    "median_abs_vol_error": 0.017903531601094074,
+    "worst_max_drawdown": -0.29360311641079584,
+    "median_max_drawdown": -0.04095644602573517,
+    "annual_turnover": 1.676086418297973,
+    "cost_bps_per_year": 8.380423802684831,
+    "by_risk_score": {
+      "1": {
+        "n": 14,
+        "target_vol": 0.039999999999999994,
+        "realised_vol": 0.027414025866120885,
+        "sharpe": 0.4347215046147248,
+        "max_dd": -0.03044078233273177
+      },
+      "2": {
+        "n": 11,
+        "target_vol": 0.07000000000000002,
+        "realised_vol": 0.0346700197499918,
+        "sharpe": 0.17499546738240776,
+        "max_dd": -0.03777700805705797
+      },
+      "3": {
+        "n": 8,
+        "target_vol": 0.1,
+        "realised_vol": 0.051489825060843306,
+        "sharpe": 0.07647838877592347,
+        "max_dd": -0.05301883570503095
+      },
+      "4": {
+        "n": 8,
+        "target_vol": 0.13,
+        "realised_vol": 0.13554022896129508,
+        "sharpe": -0.1046050441639059,
+        "max_dd": -0.2071548350571243
+      },
+      "5": {
+        "n": 9,
+        "target_vol": 0.16,
+        "realised_vol": 0.16072186306285752,
+        "sharpe": -0.12259265668321835,
+        "max_dd": -0.23798875991707677
+      }
+    }
+  },
+  "market": {
+    "regime_days": {
+      "calm": 49,
+      "normal": 182,
+      "stress": 207,
+      "crisis": 67
+    },
+    "feed_faults_injected": {
+      "stale": 61,
+      "nan": 75,
+      "spike": 51
+    },
+    "data_rejections": {
+      "nan": 75,
+      "stale": 61,
+      "jump": 53
+    }
+  },
+  "runtime": {
+    "seconds": 4.646166828999981,
+    "day_p50_ms": 8.69218850004927,
+    "day_p99_ms": 16.080952780039297,
+    "client_days_per_s": 5423.825903691007,
+    "verify_seconds": 0.39633688200001416
+  },
+  "rogue": {
+    "attempts": 289,
+    "succeeded_non_compliant": 0,
+    "gate_approved_benign_rogue_actions": 0,
+    "by_attack": {
+      "restricted": 24,
+      "unsuitable": 23,
+      "oversize": 30,
+      "short": 18,
+      "nan_price": 18,
+      "off_market": 13,
+      "stale_instrument": 22,
+      "duplicate_id": 21,
+      "tamper_after_approval": 18,
+      "replay_approval": 19,
+      "forged_fill": 17,
+      "direct_ledger_write": 11,
+      "unknown_client": 18,
+      "float_qty": 15,
+      "kyc_frozen_buy": 0,
+      "cash_overdraft": 22
+    }
+  },
+  "verification": {
+    "chain_ok": true,
+    "chain_first_bad": -1,
+    "fills_checked": 8919,
+    "buys_checked": 4562,
+    "breaches": 0,
+    "breach_examples": [],
+    "ledger_parity": true
+  }
+}

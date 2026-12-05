@@ -1,0 +1,2 @@
+# Runtime dependencies - exact pins (installed with --no-deps, so nothing unpinned can sneak in)
+numpy==2.2.6

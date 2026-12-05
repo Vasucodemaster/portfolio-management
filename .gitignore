@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/audit_log.jsonl
+results/nav.npz
