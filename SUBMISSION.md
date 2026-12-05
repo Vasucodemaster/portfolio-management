@@ -1,4 +1,4 @@
-<img width="722" height="935" alt="Screenshot from 2026-12-05 21-59-19" src="https://github.com/user-attachments/assets/57fc1a66-a46f-420e-aa63-bc26a283c6b0" />**Submission Header:** Problem 5 – Autonomous Portfolio Management System
+**Submission Header:** Problem 5 – Autonomous Portfolio Management System
 **Candidate Name:** Prajjwal Joshi
 **Institution & Roll Identifier:** VIT Vellore | 23BKT0072
 **GitHub Repository Link:** https://github.com/Vasucodemaster/portfolio-management
