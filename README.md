@@ -8,7 +8,7 @@ compliance gate, and a separate auditor re-checks every trade afterwards.
 ## One-command run
 
 ```bash
-make run          # creates .venv, installs pinned deps, runs 74 tests, then the 50 x 504-day simulation
+make run          # creates .venv, installs pinned deps, runs 92 tests, then the 50 x 504-day simulation
 ```
 
 It takes about 25 s on a laptop (well under the 3-minute limit) and exits non-zero if any breach is
@@ -23,6 +23,39 @@ CLI options: `PYTHONPATH=src python -m pms.cli run --seed 42 --clients 50 --days
 
 Outputs go to `results/`: `summary.json` (all metrics), `audit_log.jsonl` (hash-chained decision log),
 `nav.npz`, and from `make bench`, `benchmark.md` and `benchmark_runs.json`.
+
+## Dashboard (React + Python backend)
+
+A web dashboard over the simulation and the 50 portfolios. The backend is `src/pms/server.py`
+(Python standard library only, no new dependencies); the frontend is a React app in `dashboard/`,
+shipped prebuilt in `dashboard/dist`, so **Node is not needed just to view it**.
+
+On Ubuntu, from the repository root:
+
+```bash
+make run          # once: tests + simulation, writes results/
+make dashboard    # starts the backend on http://127.0.0.1:8000 and serves the dashboard there
+```
+
+Open http://127.0.0.1:8000 in a browser. Use `make dashboard PORT=8080` for another port. To work
+on the React code with hot reload (needs Node 20.19+ and npm, e.g. `sudo apt install nodejs npm` or nvm):
+
+```bash
+make dashboard            # terminal 1: backend on :8000
+make dashboard-dev        # terminal 2: Vite on http://localhost:5173, proxies /api to :8000
+make dashboard-build      # rebuild dashboard/dist after changing the React code
+```
+
+What it shows (light and dark themes, CSV export on tables): compliance status (breaches, hash chain re-verified on load, ledger parity, rogue
+attacks stopped), aggregate AUM and growth bands, risk-profile table, a sortable and filterable table of
+all accounts, a per-account page (mandate, NAV chart, holdings replayed from the audit log, compliance
+events), blocked orders by rule and origin, and the audit log. **Run new simulation** (top right) starts a
+fresh run in the backend with your seed, account count, days, bad-data and rogue rates; the dashboard
+switches to it when it finishes. API runs stay in memory and never overwrite `results/`.
+
+API (JSON): `GET /api/summary`, `/api/accounts`, `/api/accounts/CLIENT-001`, `/api/orders/blocked?origin=rogue&rule=R05_SUITABILITY_RISK_RATING`,
+`/api/audit`, `/api/simulate` (status), and `POST /api/simulate` with
+`{"seed":7,"clients":50,"days":504,"fault_rate":0.01,"rogue_rate":0.2,"mode":"adaptive"}`.
 
 ## Architecture and daily flow
 
@@ -64,8 +97,10 @@ replayed approvals, forged fills, direct ledger writes, and overdrafts. **None g
 | `src/pms/compliance/` | `rules.py` (pure rule engine), `gate.py` (two-phase gate), `ledger.py` (capability-guarded book). |
 | `src/pms/audit.py` | Append-only hash-chained log. |
 | `src/pms/verify.py` | Independent N-version auditor: replays the log and re-checks each fill with its own code. |
+| `src/pms/dashboard_data.py`, `src/pms/server.py` | Dashboard backend: rebuilds holdings by replaying the audit log, re-verifies the hash chain, serves the JSON API and the built React app. |
+| `dashboard/` | React + Vite dashboard (source in `src/`, prebuilt in `dist/`). |
 | `src/pms/metrics.py` | Flow-adjusted TWR, Sharpe, drawdown, vol-target error, turnover, costs. |
-| `tests/` | 74 tests: per-rule unit tests, attack tests, full-horizon invariants, unseen seeds, policy-change drills. |
+| `tests/` | 92 tests (incl. dashboard API): per-rule unit tests, attack tests, full-horizon invariants, unseen seeds, policy-change drills. |
 
 ## Hard rules enforced by the gate
 

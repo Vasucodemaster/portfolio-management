@@ -13,6 +13,7 @@ import time
 import numpy as np
 
 from .config import SimConfig
+from .layout import build_accounts_layout
 from .metrics import summarize
 from .orchestrator import run_simulation
 from .verify import verify_run
@@ -65,7 +66,10 @@ def cmd_run(a) -> int:
         json.dump(s, f, indent=2, default=str)
     res.audit.write_jsonl(os.path.join(OUT, "audit_log.jsonl"))
     np.savez_compressed(os.path.join(OUT, "nav.npz"), nav=res.nav, flows=res.flows)
-    print(f"[pms] wrote {OUT}/summary.json, {OUT}/audit_log.jsonl ({len(res.audit)} hash-chained entries)")
+    with open(os.path.join(OUT, "accounts_layout.json"), "w") as f:
+        json.dump(build_accounts_layout(res, s["compliance"]["breaches_independent_audit"]), f, indent=4)
+    print(f"[pms] wrote {OUT}/summary.json, {OUT}/accounts_layout.json,"
+          f" {OUT}/audit_log.jsonl ({len(res.audit)} hash-chained entries)")
     ok = s["compliance"]["breaches_independent_audit"] == 0 and s["compliance"]["audit_chain_intact"] \
         and s["compliance"]["ledger_replay_parity"]
     print("[pms] RESULT:", "PASS - zero compliance breaches" if ok else "FAIL")

@@ -2,7 +2,8 @@
 **Candidate Name:** Prajjwal Joshi
 **Institution & Roll Identifier:** VIT Vellore | 23BKT0072
 **GitHub Repository Link:** https://github.com/Shubhangam-Singh/yubi-challenge-problem5
-**Target Commit Hash:** HEAD of `main` (exact SHA given in the submission form)
+**Target Commit Hash:** 65c5707b2ce30132726aab335cac4ecfdb00c9f3
+
 
 ### 1. Problem Definition
 Agents manage 50 heterogeneous mandates for 504 trading days through crises, bad data, cash flows and profile changes. The hard requirement: **no trade ever breaches a mandate or is unsuitable**, provably.
